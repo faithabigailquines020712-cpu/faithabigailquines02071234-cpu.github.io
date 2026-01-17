@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background: linear-gradient(#ffb6c1, #ffe4e1);
+      font-family: Arial, sans-serif;
+      text-align:center;
+    }
+    button {
+      font-size: 30px;
+      padding: 20px 40px;
+      border:none;
+      border-radius:15px;
+      cursor:pointer;
+      background-color:#ff69b4;
+      color:white;
+    }
+    audio { display:none; } /* hide player */
+  </style>
+</head>
+<body>
+
+<button onclick="startValentine()">PLAY 💖</button>
+
+<!-- Your MP3 -->
+<audio id="bgm" src="theonlyexception.mp3"></audio>
+
+<script>
+function startValentine() {
+    // Play music
+    const audio = document.getElementById('bgm');
+    audio.play();
+
+    // Go to gifts page after a tiny delay
+    setTimeout(() => {
+        window.location.href = "gifts.html";
+    }, 500); // wait 0.5 seconds
+}
+</script>
+
+</body>
+</html>

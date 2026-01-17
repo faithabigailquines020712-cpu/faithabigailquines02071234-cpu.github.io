@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gifts 💝</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0; padding:20px;
+      background: linear-gradient(#ffe4e1,#ffb6c1);
+      font-family: Arial, sans-serif;
+    }
+    h1 { text-align:center; color:#fff; }
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:15px;
+      margin-top:20px;
+    }
+    .gift {
+      background:#ff69b4;
+      color:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      font-size:20px;
+      cursor:pointer;
+    }
+    .content {
+      display:none;
+      margin-top:20px;
+      background:white;
+      color:black;
+      padding:20px;
+      border-radius:15px;
+    }
+    button {
+      margin-top:15px;
+      padding:10px 25px;
+      font-size:18px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      background:#ff69b4;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Choose Your Gift 💖</h1>
+
+<div class="grid">
+  <div class="gift" onclick="showGift(1)">Gift 1</div>
+  <div class="gift" onclick="showGift(2)">Gift 2</div>
+  <div class="gift" onclick="showGift(3)">Gift 3</div>
+  <div class="gift" onclick="showGift(4)">Gift 4</div>
+</div>
+
+<!-- Gift Contents -->
+<div id="gift1" class="content">
+  <h2>My favorite memories of us</h2>
+  <p>[Add your pictures or text here]</p>
+</div>
+
+<div id="gift2" class="content">
+  <h2>Virtual flowers for you babyy! 🌸</h2>
+  <p>[Add a flower image or emoji]</p>
+</div>
+
+<div id="gift3" class="content">
+  <h2>Things I love about you 💕</h2>
+  <ul>
+    <li>Your smile</li>
+    <li>Your laugh</li>
+    <li>How kind you are</li>
+    <!-- Add more -->
+  </ul>
+</div>
+
+<div id="gift4" class="content">
+  <h2>My Letter 💌</h2>
+  <p>[Write your love letter here]</p>
+  <button onclick="showHearts(); alert('YAY!! 💖 Be my Valentine!')">YES 💗</button>
+</div>
+
+<script>
+function showGift(num) {
+  for(let i=1;i<=4;i++){
+    document.getElementById('gift'+i).style.display='none';
+  }
+  document.getElementById('gift'+num).style.display='block';
+}
+
+// Floating hearts when she clicks YES
+function showHearts() {
+  for(let i=0;i<20;i++){
+    const heart = document.createElement("div");
+    heart.style.position = "absolute";
+    heart.style.width = "20px";
+    heart.style.height = "20px";
+    heart.style.background = "#ff69b4";
+    heart.style.transform = "rotate(-45deg)";
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.top = Math.random()*window.innerHeight + "px";
+    heart.style.borderRadius = "50%";
+    heart.style.opacity = 1;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
